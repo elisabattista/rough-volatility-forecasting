@@ -74,8 +74,8 @@ Python · NumPy · pandas · SciPy · scikit-learn · Matplotlib · Jupyter Note
 
 **Elisa Battista**
 
-MSc Financial Mathematics, University College London  
-MSc Financial Risk and Data Analysis, Sapienza University of Rome
+MSc Financial Mathematics (2026–Present), University College London
+MSc Financial Risk and Data Analysis (2025), Sapienza University of Rome
 
 Research interests: quantitative finance, stochastic volatility, fractional processes and financial time-series modelling.
 
