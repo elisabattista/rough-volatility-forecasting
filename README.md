@@ -1,175 +1,82 @@
-# From Fractional to Rough Volatility: Forecasting Performance of the Comte–Renault, RFSV and Rough Bergomi Models
+# From Fractional to Rough Volatility: An Empirical Forecasting Study
 
-**Master's Thesis – MSc Financial Risk and Data Analysis**
-**Sapienza University of Rome**
+Master's thesis in Financial Risk and Data Analysis — Sapienza University of Rome, 2025.
 
-This repository contains the thesis manuscript, presentation, and supporting material for a comparative study of fractional and rough volatility models for financial volatility forecasting.
+## Motivation
 
----
+Rough volatility models have changed the way volatility dynamics are understood and modelled in quantitative finance. However, a model that provides a more realistic description of volatility does not necessarily produce better forecasts.
 
-## Research Question
+This project investigates whether incorporating fractional and rough dynamics into volatility forecasting improves predictive accuracy relative to a simpler econometric benchmark, the HAR-RV model.
 
-Over the last decade, rough volatility has emerged as one of the most influential developments in quantitative finance. By introducing fractional dynamics and rough paths into volatility modelling, these frameworks have demonstrated a remarkable ability to reproduce several empirical features of financial markets.
+## Data
 
-However, an important practical question remains:
+The empirical analysis uses daily realised variance (`rv5_ss`) from the [Oxford-Man Realized Library](https://realized.oxford-man.ox.ac.uk/), covering six equity indices between 2000 and 2018:
 
-> **Does greater model sophistication lead to more accurate volatility forecasts?**
+| Index | Market |
+|---|---|
+| EURO STOXX 50 | Eurozone |
+| FTSE 100 | United Kingdom |
+| S&P 500 | United States |
+| NASDAQ Composite | United States |
+| Nikkei 225 | Japan |
+| Hang Seng | Hong Kong |
 
-This thesis investigates that question through a comparative study of three volatility models:
-
-* Comte–Renault
-* Rough Fractional Stochastic Volatility (RFSV)
-* Rough Bergomi
-
-Their forecasting performance is evaluated against the HAR-RV benchmark, one of the most widely used and successful models in empirical volatility forecasting.
-
----
-
-## Dataset
-
-The empirical analysis is based on daily realized volatility data from the Oxford-Man Realized Library and covers six major equity indices:
-
-* EURO STOXX 50
-* FTSE 100
-* S&P 500
-* NASDAQ Composite
-* Nikkei 225
-* Hang Seng Index
-
-The sample spans approximately two decades of market data and includes multiple market regimes, ranging from tranquil periods to episodes of severe financial stress.
-
----
+The forecasting target is next-day log-realised volatility, defined as half the logarithm of realised variance.
 
 ## Methodology
 
-The project combines concepts from:
+Four forecasting specifications are considered:
 
-* Volatility Forecasting
-* Financial Econometrics
-* Fractional Processes
-* Rough Volatility Modelling
-* Time Series Analysis
+| Model | Forecasting approach |
+|---|---|
+| HAR-RV | Autoregressive regression using daily, weekly and monthly volatility components |
+| Comte–Renault-inspired | Fractional-memory regression with a power-law weighting structure |
+| RFSV-inspired | Fractional regression parameterised by an estimated roughness exponent |
+| Rough Bergomi-inspired | Nonlinear extension incorporating linear and quadratic fractional features |
 
-The empirical framework consists of:
+The fractional and rough specifications are discrete-time forecasting approximations inspired by the corresponding stochastic volatility models, rather than full structural implementations.
 
-1. Data preprocessing and feature construction.
-2. HAR-RV benchmark implementation.
-3. Estimation and calibration of the Comte–Renault, RFSV and Rough Bergomi models.
-4. Hurst exponent estimation to assess the roughness of volatility.
-5. One-day-ahead volatility forecasting.
-6. Out-of-sample performance evaluation.
+The empirical analysis includes Hurst exponent estimation through a Kolmogorov–Smirnov distributional scaling criterion, fractional feature construction, regularised regression and hyperparameter selection using chronological training and validation samples.
 
-Forecasts are assessed using:
+Forecasting performance is evaluated using:
 
-* QLIKE Loss
-* Mean Squared Error (MSE) on log-volatility
+- **QLIKE:** the primary loss function, applied to realised variance forecasts.
+- **MSE:** mean squared error on log-realised volatility.
+- **Diebold–Mariano test:** statistical comparison of predictive accuracy.
 
-and statistically validated through Diebold–Mariano tests.
+Time-varying forecasting performance is also examined through rolling loss analysis.
 
----
+## Empirical Findings
 
-## Key Findings
+In the original experiments, HAR-RV achieved the lowest QLIKE loss in five of the six equity indices. The Hang Seng Index was the exception, with all three alternative specifications recording lower losses than the benchmark.
 
-The empirical results reveal a striking contrast between theoretical sophistication and forecasting performance.
+These results suggest that incorporating fractional dynamics does not necessarily improve daily volatility forecasts. They also raise a further question: whether fractional features provide additional predictive information when combined with, rather than substituted for, established econometric models.
 
-* All six indices exhibit rough volatility behaviour, with estimated Hurst exponents below 0.5.
-* HAR-RV achieved the best overall out-of-sample forecasting performance in **5 out of 6** equity indices.
-* The Hang Seng Index was the only market where the alternative models consistently outperformed the benchmark.
-* Despite successfully capturing the rough nature of volatility, the RFSV and Rough Bergomi models did not deliver systematic forecasting improvements over HAR-RV at the daily frequency.
-* Diebold–Mariano tests confirmed that forecasting gains were limited and market-dependent.
+## Research Status
 
----
+This repository documents the original master's thesis. The empirical implementation is currently under methodological review, particularly with respect to temporal alignment, training-only parameter estimation and statistical forecast comparison.
 
-## Results Visualization
+The original findings are retained for reference pending a revised and fully reproducible evaluation.
 
-### HAR-RV vs Comte–Renault
+## Repository Structure
 
-![HAR vs CR](figures/har_vs_cr_qlike.png)
+- `notebooks/` — Data preparation, parameter estimation and forecasting models.
+- `figures/` — Empirical results and forecast visualisations.
+- `TESI_ELISA.pdf` — Full master's thesis, including theoretical background and empirical analysis.
+- `PRESENTATION.pdf` — Thesis defence presentation.
+- `Project_Overview.md` — Additional research context.
 
-Comparison of out-of-sample QLIKE losses between the HAR-RV benchmark and the Comte–Renault model across the six equity indices.
+## Tools
 
-### Diebold–Mariano Test Results
-
-![DM Test Results](figures/dm_test_results.png)
-
-Diebold–Mariano tests comparing the forecasting performance of Comte–Renault, RFSV and Rough Bergomi against the HAR-RV benchmark.
-
-### Comte–Renault vs RFSV
-
-![CR vs RFSV](figures/cr_vs_rfsv_qlike.png)
-
-Comparison of out-of-sample QLIKE losses between the Comte–Renault and Rough Fractional Stochastic Volatility models.
-
----
-
-## Main Conclusion
-
-> **Greater mathematical sophistication does not automatically translate into superior forecasting performance.**
-
-While all markets exhibit rough volatility characteristics, rough volatility models did not consistently outperform the simpler HAR-RV benchmark at the daily forecasting horizon.
-
-This finding highlights the distinction between a model's ability to describe market dynamics and its ability to generate superior out-of-sample forecasts.
-
----
-
-## Implementation
-
-A substantial part of this project was devoted to implementation, calibration and empirical evaluation.
-
-The work involved:
-
-* HAR-RV implementation
-* Comte–Renault implementation
-* RFSV implementation
-* Rough Bergomi implementation
-* Hurst exponent estimation
-* Model calibration and parameter selection
-* Rolling-window forecasting analysis
-* Statistical comparison through Diebold–Mariano tests
-
-Particular attention was devoted to ensuring a fair and consistent out-of-sample comparison across all models.
-
----
-
-## Repository Contents
-
-* `TESI_ELISA.pdf` — Full Master's thesis
-* `PRESENTATION.pdf` — Thesis presentation
-* `Project_Overview.md` — Detailed discussion of the project and research process
-
-Implementation notebooks, calibration procedures and additional empirical results will be added progressively.
-
----
-
-## Future Work
-
-The findings should be interpreted within the daily-frequency framework adopted in this thesis.
-
-A natural extension of this research is the use of high-frequency intraday data, where roughness is expected to be more pronounced. Future work will investigate whether rough volatility models become more competitive when forecasting volatility at finer time scales.
-
-Potential future developments include:
-
-* Intraday realized volatility forecasting
-* High-frequency financial data analysis
-* Alternative rough volatility specifications
-* Machine learning approaches to volatility forecasting
-* Hybrid econometric–rough volatility models
-
----
+Python · NumPy · pandas · SciPy · scikit-learn · Matplotlib · Jupyter Notebook
 
 ## Author
 
 **Elisa Battista**
 
-MSc Financial Risk and Data Analysis
-Sapienza University of Rome
+MSc Financial Mathematics, University College London  
+MSc Financial Risk and Data Analysis, Sapienza University of Rome
 
-### Research Interests
+Research interests: quantitative finance, stochastic volatility, fractional processes and financial time-series modelling.
 
-* Quantitative Finance
-* Volatility Modelling
-* Rough Volatility
-* Financial Econometrics
-* Time Series Analysis
-* Forecasting
-
+[LinkedIn](https://www.linkedin.com/in/elisa-battista-qf/) | [GitHub](https://github.com/elisabattista)
